@@ -1,0 +1,85 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The pair (3,1) is included, both sides equal n when N is one, and every positive index of the explicitly mentioned n = 5 case is a specialization.",
+      "clause": "universal-equality",
+      "conclusion": "The Lean proposition asserts pointwise equality of the two sequences in the affirmative direction for every allowed pair.",
+      "definitions": "The left side computes the least eligible polyomino cardinality for the fixed L shape. The right side evaluates the Cloitre-style recurrence at index N with seed n.",
+      "dependencies": "The equality uses shape, instanceMinimum, and skipped, each defined in the frozen target independently of the TrureTuring proof.",
+      "hypotheses": "The antecedents 3 ≤ n and 1 ≤ N reproduce the shape bound in §4.4 and the positive indexing of the instance sequence in §1.",
+      "nonvacuity": "The hypotheses hold for n = 3 and N = 1, and an eligible connected board exists for every allowed pair, so the minimum has a witness throughout the domain.",
+      "quantifiers": "Both n and N are universally quantified. Natural numbers under the two lower bounds represent exactly the integers in the manuscript's domain.",
+      "scope_and_credit": "The four authors pose the general identification in §6.3. That section records n = 3 and n = 4 via Cloitre and states n = 5 within the same general question. TrureTuring supplies the universal formal proof.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At n = 3 the cells are (0,0), (1,0), and (0,1). At n = 5 the bottom row has four cells and the top row has one cell.",
+      "clause": "fixed-l-shape",
+      "conclusion": "The resulting finset represents the fixed two-row L n-omino of §4.4 and Figure 15, with its corner translated to the origin.",
+      "definitions": "Finset.image places the entire bottom row at height zero and the union adds the single left-aligned upper cell at (0,1).",
+      "dependencies": "The construction uses the integer-pair cell type, a finite interval, an injective coordinate map on that interval, and a singleton union.",
+      "hypotheses": "The enclosing target restricts n to at least three, so the range has n − 1 terms and natural subtraction has its intended value.",
+      "nonvacuity": "The origin belongs to the bottom row throughout the target domain. That row and the adjacent upper cell form a connected set of exactly n cells.",
+      "quantifiers": "For each allowed n, the range index i runs over natural numbers from zero to n − 2, which are precisely the permitted integer abscissas.",
+      "scope_and_credit": "The shape is taken from the four authors' definition and Figure 15. The coordinate placement fixes a representative of their translation class.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A singleton meets the connectivity predicate via the zero-length path. The nonempty conjunct excludes the empty finset, and diagonal contacts alone yield no edges.",
+      "clause": "edge-connected-boards",
+      "conclusion": "The reflexive transitive closure expresses a finite path of shared-edge steps inside the board, as required by the source definition of connectedness.",
+      "definitions": "Cells are integer pairs, finsets model finite boards, and the four disjuncts of adjacent give the two horizontal and two vertical unit directions.",
+      "dependencies": "Relation.ReflTransGen uses the displayed adjacency and membership predicates over the cell coordinates specified in §2.1.",
+      "hypotheses": "A board must be nonempty. Each generating edge of the path relation has both endpoints in the given finset.",
+      "nonvacuity": "The required L shape is itself a board because its bottom row is a unit-step path and its extra cell is adjacent to the origin.",
+      "quantifiers": "The path requirement ranges over every pair of cells of P, with both membership premises explicit and each path step confined to P.",
+      "scope_and_credit": "The board domain comes from §§1 and 2.1 and admits arbitrary integer coordinates. The first-quadrant normalization in §4.4 is a proof convention.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "For one copy in P = L_n, zero is recorded and any other translation would violate containment of a finite set of the same cardinality. An empty board yields no candidates.",
+      "clause": "translated-copies",
+      "conclusion": "The resulting finset enumerates each fitting translation vector once. It permits overlapping copies and uses the fixed orientation in every containment test.",
+      "definitions": "For any valid vector v and any chosen cell c of the nonempty shape, u = c + v belongs to P and yields v as the enumerated difference u − c.",
+      "dependencies": "Finset.image and Finset.biUnion eliminate duplicate vectors. A nonempty finite subset of the integer lattice has no nonzero translation period, so distinct vectors also denote distinct translated sets.",
+      "hypotheses": "The target uses p = shape n, which is nonempty for every allowed n. The containment test requires all translated cells to belong to the board.",
+      "nonvacuity": "An eligible board exists for any positive N by taking the union of N consecutive horizontal translates, whose distinct vectors each pass the containment test.",
+      "quantifiers": "The candidate vectors range over all differences u − c with u in P and c in p. The filter tests every cell c in p for each candidate.",
+      "scope_and_credit": "The translation-only convention is the authors' definition of fixed polyominoes in §2.1. The overlapping-copy count is the one used for density in §1.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "For N = 1, every eligible board contains an n-cell copy, and the shape itself attains cardinality n.",
+      "clause": "least-cardinality",
+      "conclusion": "For the nonempty set of eligible natural cardinalities, sInf is the attained least size. Its equality to the sequence value includes a lower bound and attainability.",
+      "definitions": "The size recorded for a witness is the cardinality of P, and the threshold N ≤ card measures at least N translated copies.",
+      "dependencies": "The infimum uses the natural-number lattice and the independently defined board and instance predicates. No assumed existence axiom supplies the board witness.",
+      "hypotheses": "The enclosing target supplies n ≥ 3 and N ≥ 1. The set of eligible sizes admits every board satisfying isBoard and the stated threshold.",
+      "nonvacuity": "For each allowed n and N, the union of the translates by (j,0) for 0 ≤ j < N has a continuous bottom row, with every top cell adjacent to that row. It has the required N translations.",
+      "quantifiers": "The infimum ranges over natural cardinalities s, each with a board witness P satisfying the connectedness and instance-count conditions.",
+      "scope_and_credit": "Section 1 defines the instance minimum. Theorems 4.8 and 4.9 give formulas for the L minima, while §6.3 asks for the universal identification with the recursion.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The auxiliary value at zero is outside the target and outside the earlier-occurrence test. At k = 2 the only candidate earlier index is one.",
+      "clause": "skipped-recurrence",
+      "conclusion": "At position one the value is n. At every subsequent position the increment is one when the earlier-occurrence test succeeds and two otherwise.",
+      "definitions": "The function uses seed x and adds one or two to its previous term according to membership of the position number k in its earlier range.",
+      "dependencies": "Well-founded recursion on k validates the earlier calls. The recurrence is defined directly by its seed and branch condition, independently of board minimization.",
+      "hypotheses": "The theorem uses the recurrence at positive indices with seed n ≥ 3. Each recursive argument in the nonbase branch is strictly below k.",
+      "nonvacuity": "The base produces the seed and every update adds a positive natural number, giving a well-defined increasing sequence for each allowed seed.",
+      "quantifiers": "The recurrence at each k > 1 checks for an index i with 1 ≤ i < k and value k. This is exactly the source's earlier-occurrence quantifier.",
+      "scope_and_credit": "The source credits Benoit Cloitre for S(x,y,z). The four authors ask whether the L minima realize S(n,1,2), and the pinned TrureTuring result establishes the equality.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "9021ed7ad31c77b00c7ae47f901c4c99ba427554e1b1be7f32bc6dac2e49b3f5",
+  "repository": "lean4human/L4H-20261209-102127-BB39-CondonLPolyominoSkippedSequence",
+  "reviewer_operation": "site-review-im-Wyc-BIlZGPpL48MGTqH4L_LLfdhVdNw8r25Jbjds",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The manuscript's universal equality uses the domain from §4.4 and the positive indexing from §1. The clauses cover the shape and cell convention, all permitted boards and translations, the attained minimum at the required threshold, the entire §6.3 recurrence, and the affirmative equality at every eligible pair. The singled-out L pentomino specializes the same equality at n = 5. The paper credits Cloitre for the recursive family and reports the two smallest L cases. All hypotheses and the conclusion of the general source statement are represented.",
+  "source_digest": "bdf8ba462404545c6412497241478b82b4b851643b6f75cb67a33791cd995067",
+  "target_id": "proposition"
+}
