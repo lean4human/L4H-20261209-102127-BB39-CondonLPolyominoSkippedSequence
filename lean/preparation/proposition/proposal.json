@@ -1,0 +1,108 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Is the instance sequence of the L $n$-omino equal to $S(n,1,2)$ for every integer $n\\ge 3$? In other words, does $a_{L_n,N}=s_N$ hold for every integer $n\\ge 3$ and every positive integer $N$, where $(s_k)_{k\\ge 1}=S(n,1,2)$? The paper singles out the pentomino case $n=5$.",
+      "id": "universal-equality",
+      "lean_fragment": "def wishpool_target_prop : Prop :=\n  ∀ n N : ℕ, 3 ≤ n → 1 ≤ N →\n    CondonLPolyomino.instanceMinimum (CondonLPolyomino.shape n) N =\n      CondonLPolyomino.skipped n N",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$L_n=\\{(i,0):i\\in\\mathbb Z,\\ 0\\le i\\le n-2\\}\\cup\\{(0,1)\\}.$$",
+      "id": "fixed-l-shape",
+      "lean_fragment": "def CondonLPolyomino.shape (n : ℕ) : Finset Cell :=\n  ((Finset.range (n - 1)).image fun i : ℕ => ((i : ℤ), (0 : ℤ))) ∪ {(0, 1)}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "a finite nonempty board $P\\subset\\mathbb Z^2$ connected by horizontal and vertical unit steps within $P$",
+      "id": "edge-connected-boards",
+      "lean_fragment": "def CondonLPolyomino.adjacent (p q : Cell) : Prop :=\n  (p.1 + 1 = q.1 ∧ p.2 = q.2) ∨ (q.1 + 1 = p.1 ∧ p.2 = q.2) ∨\n    (p.2 + 1 = q.2 ∧ p.1 = q.1) ∨ (q.2 + 1 = p.2 ∧ p.1 = q.1)\n\n/-- Two cells of a nonempty board can be joined by an edge path inside the board. -/\ndef CondonLPolyomino.isBoard (P : Finset Cell) : Prop :=\n  P.Nonempty ∧ ∀ c ∈ P, ∀ c' ∈ P,\n    Relation.ReflTransGen (fun a b => a ∈ P ∧ b ∈ P ∧ adjacent a b) c c'",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Count a copy once for each translation vector $v\\in\\mathbb Z^2$ with $L_n+v\\subseteq P$. The orientation is fixed and copies may overlap.",
+      "id": "translated-copies",
+      "lean_fragment": "exact (P.biUnion fun u => p.image fun c => u - c).filter fun v => ∀ c ∈ p, c + v ∈ P",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The number $a_{L_n,N}$ is the minimum cardinality of a finite nonempty board $P\\subset\\mathbb Z^2$ connected by horizontal and vertical unit steps within $P$ and containing at least $N$ distinct translates of $L_n$.",
+      "id": "least-cardinality",
+      "lean_fragment": "noncomputable def CondonLPolyomino.instanceMinimum (p : Finset Cell) (N : ℕ) : ℕ :=\n  sInf {s : ℕ | ∃ P : Finset Cell, isBoard P ∧ N ≤ (instances P p).card ∧ P.card = s}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The sequence $S(n,1,2)$ has $s_1=n$. For each $k>1$, set $s_k=s_{k-1}+1$ if $s_i=k$ for some $1\\le i<k$, and $s_k=s_{k-1}+2$ otherwise.",
+      "id": "skipped-recurrence",
+      "lean_fragment": "noncomputable def CondonLPolyomino.skipped (x k : ℕ) : ℕ :=\n  if h : k ≤ 1 then x else\n    skipped x (k - 1) +\n      if ∃ (i : ℕ) (_hi : 1 ≤ i ∧ i < k), skipped x i = k then 1 else 2\ntermination_by k",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-19d1aeeaafe90d6fa568af8ab4ff88381ec5dee0",
+  "reading": {
+    "en": {
+      "contribution": "This target records the original equality of the full L family using explicit lattice and recurrence definitions. The Lean4Human proof submission adapts TrureTuring's pinned result to the frozen proposition.",
+      "credit": "D. M. Condon, Eli B. Dugan, Laney M. Goldman and Emily R. Williams posed the general identification. They credit Benoit Cloitre for S(x,y,z) and record the cases n = 3 and n = 4. TrureTuring proves the general identification.",
+      "motivation": "The paper gives polygonal-number formulas for the smallest board. A single recurrence relates the size of that board across the full L family to the values already produced in its sequence.",
+      "statement": "Is the instance sequence of the L $n$-omino equal to $S(n,1,2)$ for every integer $n\\ge 3$? In other words, does $a_{L_n,N}=s_N$ hold for every integer $n\\ge 3$ and every positive integer $N$, where $(s_k)_{k\\ge 1}=S(n,1,2)$? The paper singles out the pentomino case $n=5$.",
+      "title": "Condon–Dugan–Goldman–Williams conjecture on the L n-omino instance sequence"
+    },
+    "zh": {
+      "contribution": "冻结目标以整数点阵和平移定义原论文中的 L 形家族，并以逐项等式表述完整的猜想。证明候选将 TrureTuring 的固定声明接到该目标。",
+      "credit": "D. M. Condon、Eli B. Dugan、Laney M. Goldman 和 Emily R. Williams 提出一般等式，引用 Benoit Cloitre 的跳数递推，并指出三格和四格的等同结论。TrureTuring 形式化证明了通式。",
+      "motivation": "论文给出了最小容纳面积的多边形数公式。统一递推式将整个 L 形家族的最小容纳面积与序列中先前出现的值联系起来。",
+      "statement": "对于每个整数 $n\\ge 3$，L 形 $n$ 格多联骨牌的实例序列是否等于 $S(n,1,2)$？具体而言，设 $(s_k)_{k\\ge 1}=S(n,1,2)$，是否对所有整数 $n\\ge 3$ 及所有正整数 $N$ 都有 $a_{L_n,N}=s_N$？原文特别指出了五格情形 $n=5$。",
+      "title": "L 形 n 格多联骨牌的实例序列猜想（Condon–Dugan–Goldman–Williams）"
+    }
+  },
+  "repository": "lean4human/L4H-20261209-102127-BB39-CondonLPolyominoSkippedSequence",
+  "review_scope": {
+    "boundary_cases": "The L tromino at n = 3 and sequence index N = 1 are included. Index zero appears only in a total definition and never contributes to an earlier-occurrence test or the universal equality.",
+    "correspondence": {
+      "conclusion": "The equality at every N gives equality of the full one-based sequences. Setting n to five gives the separately mentioned pentomino instance sequence.",
+      "correspondence": "Sections 1, 2.1, 4.4 and 6.3 account for the finite geometry, the allowed copy relation, the size minimization, the source domain, and the recurrence used in the frozen target.",
+      "definitions": "The coordinate shape, finite edge-connected boards, translate enumeration, least eligible size, and one-based skipped recurrence are each represented by a definition in Target.lean.",
+      "hypotheses": "For each integer n at least three and positive integer N, the target computes a minimum over finite nonempty edge-connected integer-cell boards containing at least N instances.",
+      "reviewer": "site-review-im-Wyc-BIlZGPpL48MGTqH4L_LLfdhVdNw8r25Jbjds",
+      "scope": "The source review covers the full L family including the L pentomino. Section 6.3's X pentomino observation and §10's U/X equality concern separate claims.",
+      "source_statement": "The four authors ask in §6.3 whether the fixed L n-omino instance sequence equals S(n,1,2) for every n at least three, with the L pentomino drawn explicitly."
+    },
+    "dependencies": "The frozen target defines its shape, geometry, minimum, and recurrence using Mathlib. The separate proof adapter instantiates the pinned TrureTuring theorem after equating the recurrences.",
+    "domains": "The two numeric parameters are natural numbers with lower bounds 3 and 1. Boards are finite subsets of the full integer square lattice, and copies use every allowed integer translation.",
+    "nonvacuity": "The union of N consecutive horizontal translates of L_n is finite, connected through its bottom row, and contains those N copies. Hence the natural infimum is always attained.",
+    "preparer": "site-publication-19d1aeeaafe90d6fa568af8ab4ff88381ec5dee0",
+    "reviewer": "site-review-im-Wyc-BIlZGPpL48MGTqH4L_LLfdhVdNw8r25Jbjds",
+    "source_sha256": "bdf8ba462404545c6412497241478b82b4b851643b6f75cb67a33791cd995067",
+    "target_digest": "2f37284621bae8a169c2c2f855ad026a4641bf354767207640dbfb29046b5871"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "D. M. Condon",
+      "Eli B. Dugan",
+      "Laney M. Goldman",
+      "Emily R. Williams"
+    ],
+    "locator": "§6.3, “Complements to Sequences of Skipped Numbers”, p. 28, second paragraph, “we suspect that the instance sequence for the L n-omino is S(n, 1, 2) in general.” 第 6.3 节「跳数序列的补集」，第 28 页第二段。作者猜想一般的 L 形 n 格多联骨牌的实例序列就是 S(n, 1, 2)。",
+    "path": "README.md",
+    "prior_credit": "In Polyomino Density, Theorems 4.8 and 4.9 give formulas for the L instance minima. In §6.3 the authors cite Cloitre for the recursive sequence and record the identifications for n = 3 and n = 4. TrureTuring’s LPolyominoSkippedSequence.result proves the identification with the recursion for all n ≥ 3 and N ≥ 1.",
+    "revision": "19d1aeeaafe90d6fa568af8ab4ff88381ec5dee0",
+    "sha256": "bdf8ba462404545c6412497241478b82b4b851643b6f75cb67a33791cd995067"
+  },
+  "source_digest": "bdf8ba462404545c6412497241478b82b4b851643b6f75cb67a33791cd995067",
+  "sources": {
+    "README.md": {
+      "sha256": "bdf8ba462404545c6412497241478b82b4b851643b6f75cb67a33791cd995067"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.Algebra.Group.Prod\nimport Mathlib.Data.Finset.Range\nimport Mathlib.Data.Finset.Union\nimport Mathlib.Data.Int.Basic\nimport Mathlib.Logic.Relation\nimport Mathlib.Order.Lattice.Nat\n\n/-!\nThe definitions follow *Polyomino Density*, arXiv:2608.29231v1, §§1, 2.1, 4.4 and 6.3.\nAdapted from TrureTuring's `LPolyominoSkippedSequence` (Apache-2.0).\n-/\n\nopen scoped Classical\n\nabbrev CondonLPolyomino.Cell := ℤ × ℤ\n\n/-- The bottom row starts at `(0, 0)` and the top cell is at `(0, 1)`. -/\ndef CondonLPolyomino.shape (n : ℕ) : Finset Cell :=\n  ((Finset.range (n - 1)).image fun i : ℕ => ((i : ℤ), (0 : ℤ))) ∪ {(0, 1)}\n\ndef CondonLPolyomino.adjacent (p q : Cell) : Prop :=\n  (p.1 + 1 = q.1 ∧ p.2 = q.2) ∨ (q.1 + 1 = p.1 ∧ p.2 = q.2) ∨\n    (p.2 + 1 = q.2 ∧ p.1 = q.1) ∨ (q.2 + 1 = p.2 ∧ p.1 = q.1)\n\n/-- Two cells of a nonempty board can be joined by an edge path inside the board. -/\ndef CondonLPolyomino.isBoard (P : Finset Cell) : Prop :=\n  P.Nonempty ∧ ∀ c ∈ P, ∀ c' ∈ P,\n    Relation.ReflTransGen (fun a b => a ∈ P ∧ b ∈ P ∧ adjacent a b) c c'\n\n/-- Candidate translations are cell differences, filtered by containment of the copy. -/\nnoncomputable def CondonLPolyomino.instances (P p : Finset Cell) : Finset Cell := by\n  classical\n  exact (P.biUnion fun u => p.image fun c => u - c).filter fun v => ∀ c ∈ p, c + v ∈ P\n\nnoncomputable def CondonLPolyomino.instanceMinimum (p : Finset Cell) (N : ℕ) : ℕ :=\n  sInf {s : ℕ | ∃ P : Finset Cell, isBoard P ∧ N ≤ (instances P p).card ∧ P.card = s}\n\n/-- The source sequence starts at position one. -/\nnoncomputable def CondonLPolyomino.skipped (x k : ℕ) : ℕ :=\n  if h : k ≤ 1 then x else\n    skipped x (k - 1) +\n      if ∃ (i : ℕ) (_hi : 1 ≤ i ∧ i < k), skipped x i = k then 1 else 2\ntermination_by k\ndecreasing_by all_goals omega\n\n/-- Condon, Dugan, Goldman and Williams, arXiv:2608.29231v1, §6.3, p. 28. -/\ndef wishpool_target_prop : Prop :=\n  ∀ n N : ℕ, 3 ≤ n → 1 ≤ N →\n    CondonLPolyomino.instanceMinimum (CondonLPolyomino.shape n) N =\n      CondonLPolyomino.skipped n N\n",
+    "state": "preparing",
+    "target_digest": "2f37284621bae8a169c2c2f855ad026a4641bf354767207640dbfb29046b5871"
+  },
+  "target_id": "proposition"
+}
