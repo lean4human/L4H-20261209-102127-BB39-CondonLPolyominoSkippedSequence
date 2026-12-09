@@ -24,6 +24,30 @@
           "value": "猜想将方格点阵上的极值问题与自指序列联系起来，以同一个递推式描述所有 L 形多联骨牌的最小容纳面积。"
         }
       },
+      "review": {
+        "boundary_cases": "The L tromino at n = 3 and sequence index N = 1 are included. Index zero appears only in a total definition and never contributes to an earlier-occurrence test or the universal equality.",
+        "correspondence": {
+          "conclusion": "The equality at every N gives equality of the full one-based sequences. Setting n to five gives the separately mentioned pentomino instance sequence.",
+          "correspondence": "Sections 1, 2.1, 4.4 and 6.3 account for the finite geometry, the allowed copy relation, the size minimization, the source domain, and the recurrence used in the frozen target.",
+          "definitions": "The coordinate shape, finite edge-connected boards, translate enumeration, least eligible size, and one-based skipped recurrence are each represented by a definition in Target.lean.",
+          "hypotheses": "For each integer n at least three and positive integer N, the target computes a minimum over finite nonempty edge-connected integer-cell boards containing at least N instances.",
+          "reviewer": "site-review-im-Wyc-BIlZGPpL48MGTqH4L_LLfdhVdNw8r25Jbjds",
+          "scope": "The source review covers the full L family including the L pentomino. Section 6.3's X pentomino observation and §10's U/X equality concern separate claims.",
+          "source_statement": "The four authors ask in §6.3 whether the fixed L n-omino instance sequence equals S(n,1,2) for every n at least three, with the L pentomino drawn explicitly."
+        },
+        "dependencies": "The frozen target defines its shape, geometry, minimum, and recurrence using Mathlib. The separate proof adapter instantiates the pinned TrureTuring theorem after equating the recurrences.",
+        "domains": "The two numeric parameters are natural numbers with lower bounds 3 and 1. Boards are finite subsets of the full integer square lattice, and copies use every allowed integer translation.",
+        "evidence": {
+          "audit_sha256": "7d98a8f12e9983725fd2c8b8fecf3df3e746d066f68c2ca5caf1debe4f267519",
+          "owner_pull_request": 1,
+          "proposal_sha256": "9021ed7ad31c77b00c7ae47f901c4c99ba427554e1b1be7f32bc6dac2e49b3f5"
+        },
+        "nonvacuity": "The union of N consecutive horizontal translates of L_n is finite, connected through its bottom row, and contains those N copies. Hence the natural infimum is always attained.",
+        "preparer": "site-publication-19d1aeeaafe90d6fa568af8ab4ff88381ec5dee0",
+        "reviewer": "site-review-im-Wyc-BIlZGPpL48MGTqH4L_LLfdhVdNw8r25Jbjds",
+        "source_sha256": "bdf8ba462404545c6412497241478b82b4b851643b6f75cb67a33791cd995067",
+        "target_digest": "2f37284621bae8a169c2c2f855ad026a4641bf354767207640dbfb29046b5871"
+      },
       "source": {
         "authors": [
           "D. M. Condon",
@@ -37,7 +61,7 @@
         "revision": "19d1aeeaafe90d6fa568af8ab4ff88381ec5dee0",
         "sha256": "bdf8ba462404545c6412497241478b82b4b851643b6f75cb67a33791cd995067"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "2f37284621bae8a169c2c2f855ad026a4641bf354767207640dbfb29046b5871"
     }
   }
