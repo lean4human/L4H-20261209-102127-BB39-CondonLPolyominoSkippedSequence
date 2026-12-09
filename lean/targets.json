@@ -9,5 +9,36 @@
   "harness_revision": "3c7feca4c5b3db77c2eb837228d8c3240ce17095",
   "repository": "lean4human/L4H-20261209-102127-BB39-CondonLPolyominoSkippedSequence",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Is the instance sequence of the L $n$-omino equal to $S(n,1,2)$ for every integer $n\\ge 3$? In other words, does $a_{L_n,N}=s_N$ hold for every integer $n\\ge 3$ and every positive integer $N$, where $(s_k)_{k\\ge 1}=S(n,1,2)$? The paper singles out the pentomino case $n=5$.",
+          "title": "Condon–Dugan–Goldman–Williams conjecture on the L n-omino instance sequence",
+          "value": "The conjecture connects an extremal problem on the square lattice with a self-referential sequence. It gives a single recurrence for the least board size across the entire L family."
+        },
+        "zh": {
+          "statement": "对于每个整数 $n\\ge 3$，L 形 $n$ 格多联骨牌的实例序列是否等于 $S(n,1,2)$？具体而言，设 $(s_k)_{k\\ge 1}=S(n,1,2)$，是否对所有整数 $n\\ge 3$ 及所有正整数 $N$ 都有 $a_{L_n,N}=s_N$？原文特别指出了五格情形 $n=5$。",
+          "title": "L 形 n 格多联骨牌的实例序列猜想（Condon–Dugan–Goldman–Williams）",
+          "value": "猜想将方格点阵上的极值问题与自指序列联系起来，以同一个递推式描述所有 L 形多联骨牌的最小容纳面积。"
+        }
+      },
+      "source": {
+        "authors": [
+          "D. M. Condon",
+          "Eli B. Dugan",
+          "Laney M. Goldman",
+          "Emily R. Williams"
+        ],
+        "locator": "§6.3, “Complements to Sequences of Skipped Numbers”, p. 28, second paragraph, “we suspect that the instance sequence for the L n-omino is S(n, 1, 2) in general.” 第 6.3 节「跳数序列的补集」，第 28 页第二段。作者猜想一般的 L 形 n 格多联骨牌的实例序列就是 S(n, 1, 2)。",
+        "path": "README.md",
+        "prior_credit": "In Polyomino Density, Theorems 4.8 and 4.9 give formulas for the L instance minima. In §6.3 the authors cite Cloitre for the recursive sequence and record the identifications for n = 3 and n = 4. TrureTuring’s LPolyominoSkippedSequence.result proves the identification with the recursion for all n ≥ 3 and N ≥ 1.",
+        "revision": "19d1aeeaafe90d6fa568af8ab4ff88381ec5dee0",
+        "sha256": "bdf8ba462404545c6412497241478b82b4b851643b6f75cb67a33791cd995067"
+      },
+      "state": "preparing",
+      "target_digest": "2f37284621bae8a169c2c2f855ad026a4641bf354767207640dbfb29046b5871"
+    }
+  }
 }
